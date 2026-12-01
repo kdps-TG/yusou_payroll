@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yusou-Pro Payroll & Time Attendance System (บจก. ยูโซ-โปร)</title>
+  <title>Yusou-Pro Payroll & Time Attendance System (บจก.ยูโซ-โปร)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun & Inter -->
@@ -102,13 +102,19 @@
               </span>
             </div>
             <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
-              บริษัท ยูโซ-โปร จำกัด <span class="mx-1.5 text-slate-500">|</span> ประจำหน่วยงาน: <strong class="text-sky-200 font-medium">บริษัท ดูชอน ออโตโมทีฟ (ประเทศไทย) จำกัด</strong>
+              บริษัท ยูโซ-โปร จำกัด <span class="mx-1.5 text-slate-500">|</span> หน่วยงาน: <strong class="text-sky-200 font-medium">บริษัท ดูชอน ออโตโมทีฟ (ประเทศไทย) จำกัด</strong>
             </p>
           </div>
         </div>
 
         <!-- Period Selector, Auto-Save, Import/Export & Rate Config Toggle -->
         <div class="flex flex-wrap items-center gap-2 bg-navy-950/60 p-2.5 rounded-xl border border-white/10">
+          <!-- Payment Summary Button (โอน vs รับเงินสด) -->
+          <button onclick="openPaymentSummaryModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 text-white text-xs font-bold shadow-sm transition" title="ดูสรุปยอดโอนเข้าบัญชีและรับเป็นเงินสด">
+            <i class="fa-solid fa-money-bill-transfer text-amber-300"></i>
+            <span>สรุปโอน / เงินสด</span>
+          </button>
+
           <!-- Cloud Sync Status & Settings Button -->
           <button onclick="openCloudSyncModal()" id="cloud-sync-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700/80 hover:bg-slate-600 border border-slate-500/50 text-slate-200 text-xs font-semibold transition" title="ตั้งค่าเชื่อมต่อ Google Sheets">
             <i id="cloud-sync-icon" class="fa-solid fa-cloud text-sky-400"></i>
@@ -133,6 +139,10 @@
               <option value="2026-06" selected>21 พ.ค. - 20 มิ.ย. 69 (จ่าย 30.06.2026)</option>
               <option value="2026-07">21 มิ.ย. - 20 ก.ค. 69 (จ่าย 31.07.2026)</option>
               <option value="2026-08">21 ก.ค. - 20 ส.ค. 69 (จ่าย 31.08.2026)</option>
+              <option value="2026-09">21 ส.ค. - 20 ก.ย. 69 (จ่าย 30.09.2026)</option>
+              <option value="2026-10">21 ก.ย. - 20 ต.ค. 69 (จ่าย 31.10.2026)</option>
+              <option value="2026-11">21 ต.ค. - 20 พ.ย. 69 (จ่าย 30.11.2026)</option>
+              <option value="2026-12">21 พ.ย. - 20 ธ.ค. 69 (จ่าย 30.12.2026)</option>
             </select>
           </div>
 
@@ -204,13 +214,13 @@
           <div class="text-[11px] text-slate-400 mt-0.5">เดินทาง / กะดึก / เบี้ยขยัน</div>
         </div>
 
-        <div class="bg-gradient-to-br from-sky-600/30 to-blue-700/30 rounded-xl p-3 border border-sky-400/30">
+        <div class="bg-gradient-to-br from-sky-600/30 to-blue-700/30 rounded-xl p-3 border border-sky-400/30 cursor-pointer hover:border-sky-300 transition" onclick="openPaymentSummaryModal()" title="คลิกเพื่อดูรายละเอียดสรุปโอนและเงินสด">
           <div class="text-xs text-sky-200 flex items-center justify-between">
             <span>ยอดจ่ายสุทธิ (Net Pay)</span>
             <i class="fa-solid fa-wallet text-sky-300"></i>
           </div>
           <div class="text-lg sm:text-xl font-bold text-white mt-1 num" id="kpi-net-pay">฿0</div>
-          <div class="text-[11px] text-sky-200/80 mt-0.5" id="kpi-cash-vs-bank">โอน ฿0 | ซองสด ฿0</div>
+          <div class="text-[11px] text-sky-200/80 mt-0.5 underline decoration-dotted" id="kpi-cash-vs-bank">โอน ฿0 | ซองสด ฿0</div>
         </div>
 
         <div class="bg-gradient-to-br from-emerald-600/30 to-teal-700/30 rounded-xl p-3 border border-emerald-400/30">
@@ -229,7 +239,7 @@
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1 py-1.5">
         <button onclick="switchTab('tab-attendance')" id="btn-tab-attendance" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition bg-sky-600 text-white shadow">
           <i class="fa-solid fa-fingerprint"></i>
-          <span>1. บันทึกเวลาเข้า-ออกงาน & คำนวณอัตโนมัติ</span>
+          <span>1. บันทึกเวลาเข้า-ออก & คำนวณอัตโนมัติ</span>
         </button>
         <button onclick="switchTab('tab-payroll')" id="btn-tab-payroll" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition text-slate-300 hover:bg-white/10 hover:text-white">
           <i class="fa-solid fa-table-list"></i>
@@ -296,7 +306,7 @@
               <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-sm">
                 <i class="fa-solid fa-clock"></i>
               </span>
-              <span>กรอกเวลาเข้า-ออกงาน (คำนวณอัตโนมัติ)</span>
+              <span>เวลาเข้า-ออกงาน (คำนวณอัตโนมัติ)</span>
             </h2>
             <span class="text-xs font-medium text-slate-400">หักพัก 1 ชม. อัตโนมัติ</span>
           </div>
@@ -412,9 +422,9 @@
             <div>
               <h2 class="text-base font-bold text-navy-900 flex items-center gap-2">
                 <i class="fa-solid fa-calendar-check text-emerald-600"></i>
-                <span>ตารางบันทึกเวลาทำงานรายวัน (งวด 21 พ.ค. - 20 มิ.ย. 2569)</span>
+                <span id="att-period-title">ตารางบันทึกเวลาทำงานรายวัน (งวด 21 พ.ค. - 20 มิ.ย. 2569)</span>
               </h2>
-              <p class="text-xs text-slate-500 mt-0.5">คลิกไอคอนดินสอเพื่อแก้ไขเวลา หรือเพิ่มวันทำงานใหม่จากฟอร์มด้านซ้าย</p>
+              <p class="text-xs text-slate-500 mt-0.5">แสดงเฉพาะบันทึกเวลาในงวดที่เลือก (เก็บประวัติแยกทุกงวดเดือนอัตโนมัติ)</p>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="quickFillMonthForSelected()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
@@ -543,7 +553,7 @@
           <div>
             <h3 class="text-base font-bold flex items-center gap-2">
               <i class="fa-solid fa-money-bills text-emerald-300"></i>
-              <span>ตารางคำนวณสายแยกธนบัตรและเหรียญอัตโนมัติ (สำหรับพนักงานรับซองเงินสด)</span>
+              <span>ตารางคำนวณธนบัตรและเหรียญอัตโนมัติ (สำหรับพนักงานรับซองเงินสด)</span>
             </h3>
             <p class="text-xs text-emerald-100 mt-0.5">คำนวณจำนวนแบงก์ 1,000 / 500 / 100 / 50 / 20 และเหรียญ 10 / 5 / 2 / 1 รายบุคคล เพื่อเบิกเงินสดใส่ซองได้พอดี</p>
           </div>
@@ -727,7 +737,7 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden max-w-4xl mx-auto">
         <div class="bg-navy-900 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold">สรุปใบปะหน้าวางบิลค่าบริการจัดหาแรงงาน (Client Billing Summary)</h2>
+            <h2 class="text-lg font-bold">สรุปใบวางบิลค่าบริการจัดหาแรงงาน (Client Billing Summary)</h2>
             <p class="text-xs text-sky-200 mt-0.5">ลูกค้า: บริษัท ดูชอน ออโตโมทีฟ (ประเทศไทย) จำกัด | งวด: <span id="bill-period-label">21 พฤษภาคม 2569 - 20 มิถุนายน 2569</span></p>
           </div>
           <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-mono">อ้างอิง INV-202606001</span>
@@ -807,109 +817,110 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: SETTINGS (RATE CONFIGURATION)                                    -->
+  <!-- MODAL: PAYMENT SUMMARY (สรุปยอดโอนเข้าบัญชี vs รับเป็นเงินสด)           -->
   <!-- ======================================================================= -->
-  <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
-      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-sky-400"></i>
-          <span>ตั้งค่าเรตมาตรฐานและค่าบริการ</span>
-        </h3>
-        <button onclick="toggleSettingsModal()" class="text-slate-300 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
+  <div id="payment-summary-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-indigo-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center">
+            <i class="fa-solid fa-money-bill-transfer text-amber-300 text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg">สรุปการจ่ายเงินเดือน: โอนเข้าบัญชีธนาคาร vs รับเป็นเงินสด</h3>
+            <p class="text-xs text-sky-200" id="pay-sum-period-label">ประจำงวด 21 พ.ค. - 20 มิ.ย. 2569</p>
+          </div>
+        </div>
+        <button onclick="closePaymentSummaryModal()" class="text-slate-300 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
-      <form onsubmit="saveSettings(event)" class="p-5 space-y-4 text-sm">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าแรงพื้นฐานเริ่มต้น (บาท/วัน)</label>
-            <input type="number" step="0.01" id="cfg-base-wage" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าเดินทาง (บาท/วันทำงาน)</label>
-            <input type="number" step="0.01" id="cfg-transport" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่ากะดึก (บาท/กะ)</label>
-            <input type="number" step="0.01" id="cfg-night-shift" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าอาหาร OT (บาท/วันทำ OT)</label>
-            <input type="number" step="0.01" id="cfg-ot-food" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าบริการวางบิลค่าแรง (%)</label>
-            <input type="number" step="0.1" id="cfg-svc-fee" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าบริการวางบิล OT (%)</label>
-            <input type="number" step="0.1" id="cfg-ot-svc-fee" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="toggleSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow">บันทึกการตั้งค่า</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- ======================================================================= -->
-  <!-- MODAL: ADD NEW EMPLOYEE                                                 -->
-  <!-- ======================================================================= -->
-  <div id="add-emp-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
-      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-base flex items-center gap-2">
-          <i class="fa-solid fa-user-plus text-sky-400"></i>
-          <span>เพิ่มพนักงานใหม่เข้าสู่ระบบ</span>
-        </h3>
-        <button onclick="closeAddEmployeeModal()" class="text-slate-300 hover:text-white">
-          <i class="fa-solid fa-xmark text-lg"></i>
+      <div class="p-5 overflow-y-auto custom-scrollbar space-y-5 flex-1">
+        <!-- 3 Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-blue-800 font-bold text-sm">
+              <span><i class="fa-solid fa-building-columns mr-1.5"></i>โอนเข้าบัญชีธนาคาร</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs" id="sum-bank-count">0 คน</span>
+            </div>
+            <div class="text-2xl font-extrabold text-blue-950 mt-2 num" id="sum-bank-amount">฿0</div>
+            <div class="text-xs text-blue-700 mt-1" id="sum-bank-pct">คิดเป็น 0% ของยอดจ่ายรวม</div>
+          </div>
+
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-emerald-800 font-bold text-sm">
+              <span><i class="fa-solid fa-money-bill-wave mr-1.5"></i>รับเป็นเงินสด (ซองเงินสด)</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs" id="sum-cash-count">0 คน</span>
+            </div>
+            <div class="text-2xl font-extrabold text-emerald-950 mt-2 num" id="sum-cash-amount">฿0</div>
+            <div class="text-xs text-emerald-700 mt-1" id="sum-cash-pct">คิดเป็น 0% ของยอดจ่ายรวม</div>
+          </div>
+
+          <div class="bg-slate-900 text-white border-2 border-slate-700 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-sky-300 font-bold text-sm">
+              <span><i class="fa-solid fa-sack-dollar mr-1.5"></i>ยอดจ่ายสุทธิรวมทั้งสิ้น</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/30 text-sky-200 text-xs" id="sum-all-count">0 คน</span>
+            </div>
+            <div class="text-2xl font-extrabold text-white mt-2 num" id="sum-all-amount">฿0</div>
+            <div class="text-xs text-slate-400 mt-1">ปัดขึ้นเป็นจำนวนเต็มบาท (ROUNDUP)</div>
+          </div>
+        </div>
+
+        <!-- Bank Breakdown & Bank Transfer List -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Group by Bank Name (5 cols) -->
+          <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="text-sm font-bold text-navy-900 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-landmark text-blue-600"></i>
+              <span>สรุปยอดโอนแยกตามธนาคาร</span>
+            </h4>
+            <div id="sum-by-bank-list" class="space-y-2 text-xs sm:text-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Detailed Bank Transfer Table (7 cols) -->
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+            <div class="px-4 py-2.5 bg-blue-900 text-white text-xs sm:text-sm font-bold flex items-center justify-between">
+              <span>รายชื่อพนักงานรับเงินโอนเข้าบัญชี</span>
+              <button onclick="exportBankTransferXLSX()" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold transition">
+                <i class="fa-solid fa-file-excel mr-1"></i>Export ไฟล์โอนธนาคาร
+              </button>
+            </div>
+            <div class="overflow-x-auto max-h-64 custom-scrollbar">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                  <tr>
+                    <th class="py-2 px-2.5 text-center">รหัส</th>
+                    <th class="py-2 px-2.5 text-left">ชื่อ - สกุล</th>
+                    <th class="py-2 px-2.5 text-left">ธนาคาร</th>
+                    <th class="py-2 px-2.5 text-left">เลขที่บัญชี</th>
+                    <th class="py-2 px-3 text-right">ยอดโอน (฿)</th>
+                  </tr>
+                </thead>
+                <tbody id="sum-bank-emp-tbody" class="divide-y divide-slate-100">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="closePaymentSummaryModal(); switchTab('tab-payroll'); setPayrollFilter('BANK');" class="px-3.5 py-2 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold transition">
+            ดูตารางเฉพาะกลุ่มโอนบัญชี
+          </button>
+          <button onclick="closePaymentSummaryModal(); switchTab('tab-payroll'); setPayrollFilter('CASH');" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold transition">
+            ดูตารางและแยกธนบัตรกลุ่มเงินสด
+          </button>
+        </div>
+        <button onclick="closePaymentSummaryModal()" class="px-5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold">
+          ปิดหน้าต่าง
         </button>
       </div>
-      <form onsubmit="handleAddEmployee(event)" class="p-5 space-y-4 text-sm">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสพนักงาน *</label>
-            <input type="text" id="new-emp-id" required placeholder="เช่น 3144" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก (Department) *</label>
-            <input type="text" id="new-emp-dept" required value="Production" class="w-full border border-slate-300 rounded-xl px-3 py-2">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ - นามสกุล (ชื่อเล่น) *</label>
-          <input type="text" id="new-emp-name" required placeholder="เช่น MR. SOMCHAI JAIDEE (ชาย)" class="w-full border border-slate-300 rounded-xl px-3 py-2">
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าแรงรายวัน (บาท/วัน) *</label>
-            <input type="number" step="0.01" id="new-emp-wage" required value="400" class="w-full border border-slate-300 rounded-xl px-3 py-2 num font-semibold">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ช่องทางการจ่ายเงิน</label>
-            <select id="new-emp-paytype" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-semibold">
-              <option value="BANK">โอนเข้าบัญชีธนาคาร</option>
-              <option value="CASH">จ่ายซองเงินสด</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ธนาคาร (ถ้าโอนบัญชี)</label>
-            <input type="text" id="new-emp-bank" placeholder="เช่น กสิกรไทย (KBANK)" class="w-full border border-slate-300 rounded-xl px-3 py-2">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">เลขที่บัญชีธนาคาร</label>
-            <input type="text" id="new-emp-acc" placeholder="เช่น 123-4-56789-0" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeAddEmployeeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">ยกเลิก</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow">เพิ่มพนักงาน</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1007,8 +1018,49 @@
         payDate: '31 สิงหาคม 2569',
         startDate: '2026-07-21',
         endDate: '2026-08-20'
+      },
+      '2026-09': {
+        label: '21 สิงหาคม 2569 - 20 กันยายน 2569',
+        shortLabel: '21 ส.ค. - 20 ก.ย. 2569',
+        payDate: '30 กันยายน 2569',
+        startDate: '2026-08-21',
+        endDate: '2026-09-20'
+      },
+      '2026-10': {
+        label: '21 กันยายน 2569 - 20 ตุลาคม 2569',
+        shortLabel: '21 ก.ย. - 20 ต.ค. 2569',
+        payDate: '31 ตุลาคม 2569',
+        startDate: '2026-09-21',
+        endDate: '2026-10-20'
+      },
+      '2026-11': {
+        label: '21 ตุลาคม 2569 - 20 พฤศจิกายน 2569',
+        shortLabel: '21 ต.ค. - 20 พ.ย. 2569',
+        payDate: '30 พฤศจิกายน 2569',
+        startDate: '2026-10-21',
+        endDate: '2026-11-20'
+      },
+      '2026-12': {
+        label: '21 พฤศจิกายน 2569 - 20 ธันวาคม 2569',
+        shortLabel: '21 พ.ย. - 20 ธ.ค. 2569',
+        payDate: '30 ธันวาคม 2569',
+        startDate: '2026-11-21',
+        endDate: '2026-12-20'
       }
     };
+
+    // Helper: กรองบันทึกเวลาทำงานเฉพาะของงวดที่กำลังเลือกดูอยู่ (เพื่อดูย้อนหลังได้ทุกงวด)
+    function getLogsForCurrentPeriod(empId = null) {
+      const period = PERIODS[state.currentPeriod];
+      return state.attendanceLogs.filter(l => {
+        if (empId && l.empId !== empId) return false;
+        if (l.period) return l.period === state.currentPeriod;
+        if (period && l.date) {
+          return l.date >= period.startDate && l.date <= period.endDate;
+        }
+        return true;
+      });
+    }
 
     // 2. PRE-LOADED REAL EMPLOYEES: ครบทั้ง 52 คน (เรียงตามรหัส 1001, 3004 - 3143)
     const RAW_52_DATA = [
@@ -1367,12 +1419,13 @@
           currentPeriod: state.currentPeriod,
           config: state.config,
           employees: state.employees,
-          attendanceLogs: state.attendanceLogs,
+          attendanceLogs: getLogsForCurrentPeriod(),
           summaryRows
         };
 
         const res = await fetch(cloudConfig.webAppUrl, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
@@ -1387,7 +1440,15 @@
       } catch (err) {
         console.error('Push to Sheets failed:', err);
         updateCloudSyncBadge('error');
-        if (manualNotify) showToast('ส่งข้อมูลขึ้น Google Sheets ไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Deploy (Anyone)', 'error');
+        const isSandbox = window.location.protocol === 'blob:' || window.location.hostname.includes('scf.usercontent.goog');
+        if (manualNotify) {
+          showToast(
+            isSandbox
+              ? 'หน้าต่าง Preview ในตัวแก้ไขบล็อกการเชื่อมต่อภายนอก กรุณาเปิดใช้งานผ่านลิงก์ GitHub Pages ครับ'
+              : 'ส่งข้อมูลขึ้น Google Sheets ไม่สำเร็จ กรุณาตรวจสอบ URL (/exec) และสิทธิ์ Deploy (Anyone)',
+            'error'
+          );
+        }
       } finally {
         isSyncingNow = false;
       }
@@ -1399,7 +1460,10 @@
       if (manualNotify) updateCloudSyncBadge('syncing');
 
       try {
-        const res = await fetch(cloudConfig.webAppUrl, { method: 'GET' });
+        const res = await fetch(cloudConfig.webAppUrl, {
+          method: 'GET',
+          redirect: 'follow'
+        });
         const data = await res.json();
         if (data.status !== 'ok') throw new Error(data.message || 'Fetch error');
 
@@ -1426,7 +1490,15 @@
       } catch (err) {
         console.error('Pull from Sheets failed:', err);
         updateCloudSyncBadge('error');
-        if (manualNotify) showToast('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้', 'error');
+        const isSandbox = window.location.protocol === 'blob:' || window.location.hostname.includes('scf.usercontent.goog');
+        if (manualNotify) {
+          showToast(
+            isSandbox
+              ? 'หน้าต่าง Preview ในตัวแก้ไขบล็อกการเชื่อมต่อภายนอก กรุณาเปิดใช้งานผ่านลิงก์ GitHub Pages ครับ'
+              : 'ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ กรุณาตรวจสอบ URL (/exec)',
+            'error'
+          );
+        }
         return 'error';
       } finally {
         isSyncingNow = false;
@@ -1447,6 +1519,108 @@
         clearInterval(pollingIntervalTimer);
         pollingIntervalTimer = null;
       }
+    }
+
+    // =========================================================================
+    // PAYMENT SUMMARY MODAL (สรุปยอดโอน vs รับเงินสด)
+    // =========================================================================
+    function openPaymentSummaryModal() {
+      const allPayrolls = state.employees.map(calculateEmployeePayroll);
+      const bankList = allPayrolls.filter(p => p.emp.payType === 'BANK');
+      const cashList = allPayrolls.filter(p => p.emp.payType !== 'BANK');
+
+      const bankTotal = bankList.reduce((s, p) => s + p.netPay, 0);
+      const cashTotal = cashList.reduce((s, p) => s + p.netPay, 0);
+      const grandTotal = bankTotal + cashTotal;
+
+      const bankPct = grandTotal > 0 ? ((bankTotal / grandTotal) * 100).toFixed(1) : '0.0';
+      const cashPct = grandTotal > 0 ? ((cashTotal / grandTotal) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('pay-sum-period-label').textContent = `ประจำงวด ${PERIODS[state.currentPeriod].label}`;
+      document.getElementById('sum-bank-count').textContent = `${bankList.length} คน`;
+      document.getElementById('sum-bank-amount').textContent = `฿${fmtInt(bankTotal)}`;
+      document.getElementById('sum-bank-pct').textContent = `คิดเป็น ${bankPct}% ของยอดจ่ายรวม`;
+
+      document.getElementById('sum-cash-count').textContent = `${cashList.length} คน`;
+      document.getElementById('sum-cash-amount').textContent = `฿${fmtInt(cashTotal)}`;
+      document.getElementById('sum-cash-pct').textContent = `คิดเป็น ${cashPct}% ของยอดจ่ายรวม`;
+
+      document.getElementById('sum-all-count').textContent = `${allPayrolls.length} คน`;
+      document.getElementById('sum-all-amount').textContent = `฿${fmtInt(grandTotal)}`;
+
+      // Group by Bank Name
+      const bankGroups = {};
+      bankList.forEach(p => {
+        const bName = p.emp.bankName || 'ไม่ระบุธนาคาร';
+        if (!bankGroups[bName]) bankGroups[bName] = { count: 0, total: 0 };
+        bankGroups[bName].count += 1;
+        bankGroups[bName].total += p.netPay;
+      });
+
+      const byBankEl = document.getElementById('sum-by-bank-list');
+      const bankEntries = Object.entries(bankGroups);
+      if (bankEntries.length === 0) {
+        byBankEl.innerHTML = `<div class="text-slate-400 text-center py-4">ไม่มีรายการโอนเข้าบัญชีธนาคาร</div>`;
+      } else {
+        byBankEl.innerHTML = bankEntries.map(([bName, info]) => `
+          <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-lg border border-slate-200">
+            <div>
+              <div class="font-bold text-slate-800">${bName}</div>
+              <div class="text-[11px] text-slate-500">จำนวน ${info.count} รายการ</div>
+            </div>
+            <div class="font-extrabold text-blue-800 num">฿${fmtInt(info.total)}</div>
+          </div>
+        `).join('') + `
+          <div class="flex items-center justify-between bg-blue-100/80 px-3 py-2.5 rounded-lg border border-blue-200 font-bold text-blue-950 mt-2">
+            <span>รวมยอดโอนทุกธนาคาร (${bankList.length} คน)</span>
+            <span class="num">฿${fmtInt(bankTotal)}</span>
+          </div>
+        `;
+      }
+
+      // Detailed Bank Transfer Table
+      const bankTbody = document.getElementById('sum-bank-emp-tbody');
+      bankTbody.innerHTML = bankList.map(p => `
+        <tr class="hover:bg-blue-50/40">
+          <td class="py-2 px-2.5 text-center font-mono font-bold text-navy-900">${p.emp.id}</td>
+          <td class="py-2 px-2.5 font-medium text-slate-800">${p.emp.name}</td>
+          <td class="py-2 px-2.5 text-slate-600">${p.emp.bankName || '-'}</td>
+          <td class="py-2 px-2.5 font-mono text-slate-700">${p.emp.bankAcc || '-'}</td>
+          <td class="py-2 px-3 text-right num font-bold text-blue-900">${fmtInt(p.netPay)}</td>
+        </tr>
+      `).join('');
+
+      const modal = document.getElementById('payment-summary-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentSummaryModal() {
+      const modal = document.getElementById('payment-summary-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportBankTransferXLSX() {
+      const bankList = state.employees
+        .map(calculateEmployeePayroll)
+        .filter(p => p.emp.payType === 'BANK');
+
+      const rows = bankList.map((p, i) => ({
+        'ลำดับ': i + 1,
+        'รหัสพนักงาน': p.emp.id,
+        'ชื่อ - สกุล': p.emp.name,
+        'แผนก': p.emp.dept,
+        'ธนาคาร': p.emp.bankName || '-',
+        'เลขที่บัญชี': p.emp.bankAcc || '-',
+        'จำนวนเงินโอนสุทธิ (บาท)': p.netPay
+      }));
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      XLSX.utils.book_append_sheet(wb, ws, 'รายการโอนเข้าบัญชี');
+      XLSX.writeFile(wb, `Yusou-Pro_BankTransfer_${state.currentPeriod}.xlsx`);
+      showToast('ส่งออกไฟล์รายการโอนเข้าบัญชี (.xlsx) เรียบร้อยแล้ว', 'success');
     }
 
     // =========================================================================
@@ -1736,7 +1910,7 @@
     }
 
     function calculateEmployeePayroll(emp) {
-      const logs = state.attendanceLogs.filter(l => l.empId === emp.id);
+      const logs = getLogsForCurrentPeriod(emp.id);
       let totalWorkDays = 0;
       let totalHolidayDays = 0;
       let ot10Hrs = 0, ot15Hrs = 0, ot20Hrs = 0, ot30Hrs = 0;
@@ -1941,13 +2115,13 @@
       if (editId) {
         const idx = state.attendanceLogs.findIndex(l => l.id === editId);
         if (idx !== -1) {
-          state.attendanceLogs[idx] = { id: editId, empId, date, shift, dayType, clockIn, clockOut };
+          state.attendanceLogs[idx] = { id: editId, empId, date, shift, dayType, clockIn, clockOut, period: state.currentPeriod };
           showToast('อัปเดตบันทึกเวลาทำงานเรียบร้อยแล้ว', 'success');
         }
       } else {
         // แทนที่หากมีบันทึกวันเดียวกันอยู่แล้ว
         const existingIdx = state.attendanceLogs.findIndex(l => l.empId === empId && l.date === date);
-        const newLog = { id: 'log-' + Date.now(), empId, date, shift, dayType, clockIn, clockOut };
+        const newLog = { id: 'log-' + Date.now(), empId, date, shift, dayType, clockIn, clockOut, period: state.currentPeriod };
         if (existingIdx !== -1) {
           state.attendanceLogs[existingIdx] = newLog;
           showToast(`อัปเดตข้อมูลวันที่ ${date} เรียบร้อยแล้ว`, 'success');
@@ -1996,8 +2170,12 @@
       const period = PERIODS[state.currentPeriod];
       if (!empId || !period) return;
 
-      // ลบรายการเก่าของพนักงานคนนี้ในงวดนี้ แล้วเติม 26 วันทำงานมาตรฐาน (จันทร์-เสาร์)
-      state.attendanceLogs = state.attendanceLogs.filter(l => l.empId !== empId);
+      // ลบเฉพาะรายการเก่าของพนักงานคนนี้ในงวดปัจจุบัน (ไม่กระทบประวัติงวดเดือนอื่น)
+      state.attendanceLogs = state.attendanceLogs.filter(l => {
+        if (l.empId !== empId) return true;
+        const inThisPeriod = l.period ? (l.period === state.currentPeriod) : (l.date >= period.startDate && l.date <= period.endDate);
+        return !inThisPeriod;
+      });
       let cur = new Date(period.startDate + 'T00:00:00');
       const end = new Date(period.endDate + 'T00:00:00');
       let count = 0;
@@ -2017,7 +2195,8 @@
             shift: 'DAY',
             dayType: 'NORMAL',
             clockIn: '08:00',
-            clockOut: '17:00'
+            clockOut: '17:00',
+            period: state.currentPeriod
           });
           count++;
         }
@@ -2030,6 +2209,10 @@
     }
 
     function renderAttendanceTab() {
+      const periodTitleEl = document.getElementById('att-period-title');
+      if (periodTitleEl && PERIODS[state.currentPeriod]) {
+        periodTitleEl.textContent = `ตารางบันทึกเวลาทำงานรายวัน (งวด ${PERIODS[state.currentPeriod].label})`;
+      }
       const select = document.getElementById('att-emp-select');
       if (select && select.options.length === 0) {
         select.innerHTML = state.employees.map(e =>
